@@ -3828,7 +3828,7 @@ export class WahaController {
         'GET',
         data
       );
-      return result.response.map((data) => ({ name: data.name, status: data.status }))
+      return result.response.map((data: any) => ({ name: data.name, status: data.status }))
     } catch (error) {
       this.logger.error(`Error in session/getmany:`, error);
       throw new HttpException(
@@ -3849,7 +3849,7 @@ export class WahaController {
         'GET',
         data
       );
-      return result.response.map((data) => ({ Id: data.id, name: data.name }))
+      return result.response.map((data: any) => ({ Id: data.id, name: data.name }))
 
 
     } catch (error) {
@@ -3872,7 +3872,7 @@ export class WahaController {
         'GET',
         data
       );
-      return result.response.map((data) => ({ Id: data.id, name: data.name }))
+      return result.response.map((data: any) => ({ Id: data.id, name: data.name }))
 
     } catch (error) {
 
@@ -3896,7 +3896,7 @@ export class WahaController {
         'GET',
         data
       );
-      return result.response.map((data) => ({ Id: data.id, body: data.body }))
+      return result.response.map((data: any) => ({ Id: data.id, body: data.body }))
 
 
     } catch (error) {
@@ -3920,7 +3920,7 @@ export class WahaController {
         'GET',
         data
       );
-      return result.response.map((data) => ({ Id: data.id, name: data.name, number: data.number }))
+      return result.response.map((data: any) => ({ Id: data.id, name: data.name, number: data.number }))
 
 
     } catch (error) {
@@ -3945,7 +3945,7 @@ export class WahaController {
         'GET',
         data
       );
-      return result.response.map((data) => ({ Id: data.lid }))
+      return result.response.map((data: any) => ({ Id: data.lid }))
 
 
     } catch (error) {
@@ -3970,7 +3970,7 @@ export class WahaController {
         'GET',
         data
       );
-      return result.response.map((data) => ({ Id: data.pn }))
+      return result.response.map((data: any) => ({ Id: data.pn }))
 
 
     } catch (error) {
@@ -3994,7 +3994,7 @@ export class WahaController {
         'GET',
         data
       );
-      return result.response.map((data) => ({ Id: data.groupMetadata.id }))
+      return result.response.map((data: any) => ({ Id: data.groupMetadata.id }))
 
 
     } catch (error) {
@@ -4071,7 +4071,6 @@ export class WahaController {
       const { apiKey, baseUrl } = initializeData.credentials;
       let url = `${baseUrl}/${module}`;
       if (argumentData.data.Id) url += `/${argumentData.data.Id}`;
-      const token = Buffer.from(`u7br0hStyQxH2iUXRYU:X`).toString('base64');
       const headers = {
         'X-Api-Key': apiKey, 'Accept': 'application/json', 'Content-Type': 'application/json'
       }
@@ -4093,7 +4092,6 @@ export class WahaController {
         status: response.status
       }
     } catch (error) {
-      // console.log(error);
       return {
         error: error?.response?.data || error.message,
         status: error.status
